@@ -1,6 +1,6 @@
 -- Gemeinsame Helfer: Oxidationsstufen, Wachs und Techage-Anbindung
 
-kupferwerk.STAGES = {
+steampunk_addon_ta.STAGES = {
 	[0] = "",
 	[1] = "Angelaufene(s) ",
 	[2] = "Verwitterte(s) ",
@@ -8,7 +8,7 @@ kupferwerk.STAGES = {
 }
 
 -- Beschreibung zusammensetzen, z. B. "Kupfergitter (verwittert, gewachst)"
-function kupferwerk.desc(base, stage, waxed)
+function steampunk_addon_ta.desc(base, stage, waxed)
 	local list = {}
 	local names = {"angelaufen", "verwittert", "oxidiert"}
 	if stage > 0 then list[#list + 1] = names[stage] end
@@ -17,16 +17,16 @@ function kupferwerk.desc(base, stage, waxed)
 	return base .. " (" .. table.concat(list, ", ") .. ")"
 end
 
-function kupferwerk.suffix(stage, waxed)
+function steampunk_addon_ta.suffix(stage, waxed)
 	return "_" .. stage .. (waxed and "w" or "")
 end
 
 -- name -> {older = .., younger = .., waxed = .., unwaxed = ..}
-kupferwerk.variants = {}
+steampunk_addon_ta.variants = {}
 
 -- Verknüpft alle 8 Varianten eines Bauteils.
 -- fmt(stage, waxed) liefert den Node-Namen.
-function kupferwerk.link_variants(fmt)
+function steampunk_addon_ta.link_variants(fmt)
 	for stage = 0, 3 do
 		for _, waxed in ipairs({false, true}) do
 			local v = {}
@@ -37,25 +37,25 @@ function kupferwerk.link_variants(fmt)
 				if stage < 3 then v.older = fmt(stage + 1, false) end
 			end
 			if stage > 0 then v.younger = fmt(stage - 1, waxed) end
-			kupferwerk.variants[fmt(stage, waxed)] = v
+			steampunk_addon_ta.variants[fmt(stage, waxed)] = v
 		end
 	end
 end
 
 -- Geräusche
-kupferwerk.metal = default.node_sound_metal_defaults()
+steampunk_addon_ta.metal = default.node_sound_metal_defaults()
 
 ---------------------------------------------------------------------
 -- Techage (optional). Ohne Techage bleiben alle Funktionen harmlos.
 ---------------------------------------------------------------------
-kupferwerk.has_techage = minetest.get_modpath("techage") ~= nil
+steampunk_addon_ta.has_techage = minetest.get_modpath("techage") ~= nil
 
-function kupferwerk.add_number(pos, placer, label)
+function steampunk_addon_ta.add_number(pos, placer, label)
 	local meta = minetest.get_meta(pos)
 	if placer and placer:is_player() then
 		meta:set_string("owner", placer:get_player_name())
 	end
-	if not kupferwerk.has_techage then
+	if not steampunk_addon_ta.has_techage then
 		meta:set_string("infotext", label)
 		return
 	end
@@ -64,15 +64,15 @@ function kupferwerk.add_number(pos, placer, label)
 	meta:set_string("infotext", label .. " " .. number)
 end
 
-function kupferwerk.remove_number(pos, oldnode, oldmetadata)
-	if kupferwerk.has_techage then
+function steampunk_addon_ta.remove_number(pos, oldnode, oldmetadata)
+	if steampunk_addon_ta.has_techage then
 		techage.remove_node(pos, oldnode, oldmetadata)
 	end
 end
 
 -- set(pos, bool) schaltet, get(pos) liefert den Zustand
-function kupferwerk.register_switchable(names, set, get)
-	if not kupferwerk.has_techage then return end
+function steampunk_addon_ta.register_switchable(names, set, get)
+	if not steampunk_addon_ta.has_techage then return end
 	techage.register_node(names, {
 		on_recv_message = function(pos, src, topic, payload)
 			if topic == "on" then
@@ -89,7 +89,7 @@ function kupferwerk.register_switchable(names, set, get)
 	})
 end
 
-function kupferwerk.mesecon_effector(on, off)
+function steampunk_addon_ta.mesecon_effector(on, off)
 	if not minetest.get_modpath("mesecons") then return nil end
 	return {effector = {rules = mesecon.rules.default, action_on = on, action_off = off}}
 end

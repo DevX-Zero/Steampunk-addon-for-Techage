@@ -1,8 +1,8 @@
 -- Zahnräder, Dampfrohre, Schornstein, Dampfpfeife, Manometer, Uhr
 
-minetest.register_craftitem("kupferwerk:cogwheel", {
+minetest.register_craftitem("steampunk_addon_ta:cogwheel", {
 	description = "Kupfer-Zahnrädchen (Bauteil)",
-	inventory_image = "kupferwerk_cogwheel.png",
+	inventory_image = "steampunk_addon_ta_cogwheel.png",
 })
 
 local function protected(pos, player)
@@ -23,7 +23,7 @@ end
 local gears = {}
 local function register_gear(id, desc, texture, scale, length, size)
 	size = size or 32
-	local off = "kupferwerk:" .. id
+	local off = "steampunk_addon_ta:" .. id
 	for _, on in ipairs({false, true}) do
 		local name = on and off .. "_on" or off
 		gears[#gears + 1] = name
@@ -48,35 +48,35 @@ local function register_gear(id, desc, texture, scale, length, size)
 			selection_box = {type = "wallmounted"},
 			groups = {cracky = 3, dig_immediate = 2, not_in_creative_inventory = on and 1 or 0},
 			drop = off,
-			sounds = kupferwerk.metal,
+			sounds = steampunk_addon_ta.metal,
 			after_place_node = function(pos, placer)
 				-- frisch aufgehängte Zahnräder drehen sich sofort
 				gear_set(pos, true)
-				kupferwerk.add_number(pos, placer, desc)
+				steampunk_addon_ta.add_number(pos, placer, desc)
 			end,
-			after_dig_node = kupferwerk.remove_number,
+			after_dig_node = steampunk_addon_ta.remove_number,
 			on_rightclick = function(pos, node, clicker)
 				if not protected(pos, clicker) then
 					gear_set(pos, not gear_is_on(pos))
 				end
 			end,
-			mesecons = kupferwerk.mesecon_effector(
+			mesecons = steampunk_addon_ta.mesecon_effector(
 				function(pos) gear_set(pos, true) end,
 				function(pos) gear_set(pos, false) end),
 		})
 	end
 end
 
-register_gear("gear", "Zahnrad", "kupferwerk_gear", 1.0, 0.8)
-register_gear("gear_big", "Großes Zahnrad", "kupferwerk_gear_big", 2.0, 1.6, 64)
-register_gear("gear_brass", "Messing-Zahnrad", "kupferwerk_gear_brass", 1.0, 1.2)
-kupferwerk.register_switchable(gears, gear_set, gear_is_on)
+register_gear("gear", "Zahnrad", "steampunk_addon_ta_gear", 1.0, 0.8)
+register_gear("gear_big", "Großes Zahnrad", "steampunk_addon_ta_gear_big", 2.0, 1.6, 64)
+register_gear("gear_brass", "Messing-Zahnrad", "steampunk_addon_ta_gear_brass", 1.0, 1.2)
+steampunk_addon_ta.register_switchable(gears, gear_set, gear_is_on)
 
 ---------------- Dampfrohr (Deko) ------------------------------------
-minetest.register_node("kupferwerk:pipe", {
+minetest.register_node("steampunk_addon_ta:pipe", {
 	description = "Kupfer-Dampfrohr",
-	inventory_image = "kupferwerk_pipe_item.png",
-	wield_image = "kupferwerk_pipe_item.png",
+	inventory_image = "steampunk_addon_ta_pipe_item.png",
+	wield_image = "steampunk_addon_ta_pipe_item.png",
 	drawtype = "nodebox",
 	node_box = {
 		type = "connected",
@@ -88,13 +88,13 @@ minetest.register_node("kupferwerk:pipe", {
 		connect_left = {-0.5, -3/16, -3/16, -4/16, 3/16, 3/16},
 		connect_right = {4/16, -3/16, -3/16, 0.5, 3/16, 3/16},
 	},
-	connects_to = {"group:kupferwerk_pipe"},
-	tiles = {"kupferwerk_pipe.png"},
+	connects_to = {"group:steampunk_addon_ta_pipe"},
+	tiles = {"steampunk_addon_ta_pipe.png"},
 	paramtype = "light",
 	sunlight_propagates = true,
 	is_ground_content = false,
-	groups = {cracky = 2, kupferwerk_pipe = 1},
-	sounds = kupferwerk.metal,
+	groups = {cracky = 2, steampunk_addon_ta_pipe = 1},
+	sounds = steampunk_addon_ta.metal,
 })
 
 local function steam(pos, height, amount, time, color)
@@ -119,14 +119,14 @@ local function chimney_set(pos, on)
 	minetest.get_meta(pos):set_int("on", on and 1 or 0)
 	local timer = minetest.get_node_timer(pos)
 	if on then
-		steam(pos, 0.5, 10, 2, "kupferwerk_smoke.png")
+		steam(pos, 0.5, 10, 2, "steampunk_addon_ta_smoke.png")
 		timer:start(2)
 	else
 		timer:stop()
 	end
 end
 
-minetest.register_node("kupferwerk:chimney", {
+minetest.register_node("steampunk_addon_ta:chimney", {
 	description = "Schornstein mit Kupferhaube",
 	drawtype = "nodebox",
 	node_box = {type = "fixed", fixed = {
@@ -135,31 +135,31 @@ minetest.register_node("kupferwerk:chimney", {
 		{-5/16, -0.5, -3/16, -3/16, 0.5, 3/16},
 		{3/16, -0.5, -3/16, 5/16, 0.5, 3/16},
 	}},
-	tiles = {"kupferwerk_chimney_top.png", "kupferwerk_chimney_top.png",
-		"kupferwerk_chimney.png"},
+	tiles = {"steampunk_addon_ta_chimney_top.png", "steampunk_addon_ta_chimney_top.png",
+		"steampunk_addon_ta_chimney.png"},
 	paramtype = "light",
 	sunlight_propagates = true,
 	is_ground_content = false,
-	groups = {cracky = 2, kupferwerk_pipe = 1},
-	sounds = kupferwerk.metal,
+	groups = {cracky = 2, steampunk_addon_ta_pipe = 1},
+	sounds = steampunk_addon_ta.metal,
 	after_place_node = function(pos, placer)
-		kupferwerk.add_number(pos, placer, "Schornstein")
+		steampunk_addon_ta.add_number(pos, placer, "Schornstein")
 	end,
-	after_dig_node = kupferwerk.remove_number,
+	after_dig_node = steampunk_addon_ta.remove_number,
 	on_rightclick = function(pos, node, clicker)
 		if not protected(pos, clicker) then
 			chimney_set(pos, not chimney_is_on(pos))
 		end
 	end,
 	on_timer = function(pos)
-		steam(pos, 0.5, 10, 2, "kupferwerk_smoke.png")
+		steam(pos, 0.5, 10, 2, "steampunk_addon_ta_smoke.png")
 		return true
 	end,
-	mesecons = kupferwerk.mesecon_effector(
+	mesecons = steampunk_addon_ta.mesecon_effector(
 		function(pos) chimney_set(pos, true) end,
 		function(pos) chimney_set(pos, false) end),
 })
-kupferwerk.register_switchable({"kupferwerk:chimney"}, chimney_set, chimney_is_on)
+steampunk_addon_ta.register_switchable({"steampunk_addon_ta:chimney"}, chimney_set, chimney_is_on)
 
 ---------------- Dampfpfeife -----------------------------------------
 local function blow(pos)
@@ -169,14 +169,14 @@ local function blow(pos)
 	-- 2 s Sperre gegen Lärm-Spam (auch nach Serverneustart korrekt)
 	if now - last < 2 and now >= last then return end
 	meta:set_string("last", tostring(now))
-	minetest.sound_play("kupferwerk_whistle", {pos = pos, gain = 1.0, max_hear_distance = 48}, true)
-	steam(pos, 0.45, 40, 1.2, "kupferwerk_steam.png")
+	minetest.sound_play("steampunk_addon_ta_whistle", {pos = pos, gain = 1.0, max_hear_distance = 48}, true)
+	steam(pos, 0.45, 40, 1.2, "steampunk_addon_ta_steam.png")
 end
 
-minetest.register_node("kupferwerk:whistle", {
+minetest.register_node("steampunk_addon_ta:whistle", {
 	description = "Dampfpfeife",
-	inventory_image = "kupferwerk_whistle_item.png",
-	wield_image = "kupferwerk_whistle_item.png",
+	inventory_image = "steampunk_addon_ta_whistle_item.png",
+	wield_image = "steampunk_addon_ta_whistle_item.png",
 	drawtype = "nodebox",
 	node_box = {type = "fixed", fixed = {
 		{-2/16, -0.5, -2/16, 2/16, -2/16, 2/16},
@@ -184,31 +184,31 @@ minetest.register_node("kupferwerk:whistle", {
 		{-3/16, 0, -3/16, 3/16, 6/16, 3/16},
 		{-1/16, 6/16, -1/16, 1/16, 8/16, 1/16},
 	}},
-	tiles = {"kupferwerk_brass.png"},
+	tiles = {"steampunk_addon_ta_brass.png"},
 	paramtype = "light",
 	sunlight_propagates = true,
 	is_ground_content = false,
-	groups = {cracky = 2, kupferwerk_pipe = 1},
-	sounds = kupferwerk.metal,
+	groups = {cracky = 2, steampunk_addon_ta_pipe = 1},
+	sounds = steampunk_addon_ta.metal,
 	after_place_node = function(pos, placer)
-		kupferwerk.add_number(pos, placer, "Dampfpfeife")
+		steampunk_addon_ta.add_number(pos, placer, "Dampfpfeife")
 	end,
-	after_dig_node = kupferwerk.remove_number,
+	after_dig_node = steampunk_addon_ta.remove_number,
 	on_rightclick = blow,
-	mesecons = kupferwerk.mesecon_effector(blow),
+	mesecons = steampunk_addon_ta.mesecon_effector(blow),
 })
-kupferwerk.register_switchable({"kupferwerk:whistle"},
+steampunk_addon_ta.register_switchable({"steampunk_addon_ta:whistle"},
 	function(pos, on) if on then blow(pos) end end,
 	function() return false end)
 
 ---------------- Uhr ---------------------------------------------------
 for h = 0, 11 do
-	minetest.register_node("kupferwerk:clock_" .. h, {
+	minetest.register_node("steampunk_addon_ta:clock_" .. h, {
 		description = "Messing-Wanduhr",
 		drawtype = "signlike",
-		tiles = {"kupferwerk_clock_" .. h .. ".png"},
-		inventory_image = "kupferwerk_clock_10.png",
-		wield_image = "kupferwerk_clock_10.png",
+		tiles = {"steampunk_addon_ta_clock_" .. h .. ".png"},
+		inventory_image = "steampunk_addon_ta_clock_10.png",
+		wield_image = "steampunk_addon_ta_clock_10.png",
 		use_texture_alpha = "clip",
 		paramtype = "light",
 		paramtype2 = "wallmounted",
@@ -217,8 +217,8 @@ for h = 0, 11 do
 		is_ground_content = false,
 		selection_box = {type = "wallmounted"},
 		groups = {cracky = 3, dig_immediate = 2, not_in_creative_inventory = h == 0 and 0 or 1},
-		drop = "kupferwerk:clock_0",
-		sounds = kupferwerk.metal,
+		drop = "steampunk_addon_ta:clock_0",
+		sounds = steampunk_addon_ta.metal,
 		on_construct = function(pos)
 			minetest.get_node_timer(pos):start(1)
 		end,
@@ -228,7 +228,7 @@ for h = 0, 11 do
 			minetest.get_meta(pos):set_string("infotext",
 				string.format("%02d:%02d Uhr", hour, minutes % 60))
 			local node = minetest.get_node(pos)
-			local new = "kupferwerk:clock_" .. (hour % 12)
+			local new = "steampunk_addon_ta:clock_" .. (hour % 12)
 			if node.name ~= new then
 				minetest.swap_node(pos, {name = new, param2 = node.param2})
 			end
@@ -238,7 +238,7 @@ for h = 0, 11 do
 end
 
 ---------------- Manometer: zeigt Techage-Werte an --------------------
-if not kupferwerk.has_techage then return end
+if not steampunk_addon_ta.has_techage then return end
 
 local STATE_NEEDLE = {
 	running = 6, loading = 6, charging = 6, discharging = 6,
@@ -281,7 +281,7 @@ local function update(pos)
 	end
 	meta:set_string("infotext", "Manometer " .. own .. "\n" .. text)
 	local node = minetest.get_node(pos)
-	local new = "kupferwerk:manometer_" .. needle
+	local new = "steampunk_addon_ta:manometer_" .. needle
 	if node.name ~= new then
 		minetest.swap_node(pos, {name = new, param2 = node.param2})
 	end
@@ -289,14 +289,14 @@ end
 
 local names = {}
 for i = 0, 8 do
-	local name = "kupferwerk:manometer_" .. i
+	local name = "steampunk_addon_ta:manometer_" .. i
 	names[#names + 1] = name
 	minetest.register_node(name, {
 		description = "Manometer (Techage)",
 		drawtype = "signlike",
-		tiles = {"kupferwerk_manometer_" .. i .. ".png"},
-		inventory_image = "kupferwerk_manometer_2.png",
-		wield_image = "kupferwerk_manometer_2.png",
+		tiles = {"steampunk_addon_ta_manometer_" .. i .. ".png"},
+		inventory_image = "steampunk_addon_ta_manometer_2.png",
+		wield_image = "steampunk_addon_ta_manometer_2.png",
 		use_texture_alpha = "clip",
 		paramtype = "light",
 		paramtype2 = "wallmounted",
@@ -305,18 +305,18 @@ for i = 0, 8 do
 		is_ground_content = false,
 		selection_box = {type = "wallmounted"},
 		groups = {cracky = 3, dig_immediate = 2, not_in_creative_inventory = i == 0 and 0 or 1},
-		drop = "kupferwerk:manometer_0",
-		sounds = kupferwerk.metal,
+		drop = "steampunk_addon_ta:manometer_0",
+		sounds = steampunk_addon_ta.metal,
 		after_place_node = function(pos, placer)
-			kupferwerk.add_number(pos, placer, "Manometer")
+			steampunk_addon_ta.add_number(pos, placer, "Manometer")
 			minetest.get_node_timer(pos):start(2)
 		end,
-		after_dig_node = kupferwerk.remove_number,
+		after_dig_node = steampunk_addon_ta.remove_number,
 		on_rightclick = function(pos, node, clicker)
 			if protected(pos, clicker) then return end
 			local p = minetest.pos_to_string(pos)
 			minetest.show_formspec(clicker:get_player_name(),
-				"kupferwerk:manometer" .. p, formspec(minetest.get_meta(pos)))
+				"steampunk_addon_ta:manometer" .. p, formspec(minetest.get_meta(pos)))
 		end,
 		on_timer = function(pos)
 			update(pos)
@@ -326,12 +326,12 @@ for i = 0, 8 do
 end
 
 minetest.register_on_player_receive_fields(function(player, formname, fields)
-	local p = formname:match("^kupferwerk:manometer(%(.*%))$")
+	local p = formname:match("^steampunk_addon_ta:manometer(%(.*%))$")
 	if not p then return false end
 	local pos = minetest.string_to_pos(p)
 	local pname = player:get_player_name()
 	if not pos or not fields.save or minetest.is_protected(pos, pname) then return true end
-	if not minetest.get_node(pos).name:find("^kupferwerk:manometer_") then return true end
+	if not minetest.get_node(pos).name:find("^steampunk_addon_ta:manometer_") then return true end
 	local meta = minetest.get_meta(pos)
 	local target = (fields.target or ""):trim()
 	if target ~= "" and not (target:match("^%d+$") and techage.check_numbers(target, pname)) then

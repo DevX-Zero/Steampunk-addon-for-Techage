@@ -1,7 +1,7 @@
 -- Kupfer-Bauteile mit 4 Oxidationsstufen, jeweils auch gewachst
 
-local S = kupferwerk.suffix
-local D = kupferwerk.desc
+local S = steampunk_addon_ta.suffix
+local D = steampunk_addon_ta.desc
 
 local function each(func)
 	for stage = 0, 3 do
@@ -11,20 +11,20 @@ local function each(func)
 end
 
 local function tex(name, stage)
-	return "kupferwerk_" .. name .. "_" .. stage .. ".png"
+	return "steampunk_addon_ta_" .. name .. "_" .. stage .. ".png"
 end
 
 local function link(kind, extra)
-	kupferwerk.link_variants(function(s, w)
-		return "kupferwerk:" .. kind .. S(s, w) .. (extra or "")
+	steampunk_addon_ta.link_variants(function(s, w)
+		return "steampunk_addon_ta:" .. kind .. S(s, w) .. (extra or "")
 	end)
 end
 
-local BLANK = "kupferwerk_blank.png"
+local BLANK = "steampunk_addon_ta_blank.png"
 
 ---------------- Gitter, gemeißeltes Kupfer -------------------------
 each(function(stage, waxed)
-	minetest.register_node("kupferwerk:grate" .. S(stage, waxed), {
+	minetest.register_node("steampunk_addon_ta:grate" .. S(stage, waxed), {
 		description = D("Kupfergitter", stage, waxed),
 		drawtype = "glasslike",
 		tiles = {tex("grate", stage)},
@@ -33,15 +33,15 @@ each(function(stage, waxed)
 		sunlight_propagates = true,
 		is_ground_content = false,
 		groups = {cracky = 2},
-		sounds = kupferwerk.metal,
+		sounds = steampunk_addon_ta.metal,
 	})
 
-	minetest.register_node("kupferwerk:chiseled" .. S(stage, waxed), {
+	minetest.register_node("steampunk_addon_ta:chiseled" .. S(stage, waxed), {
 		description = D("Gemeißeltes Kupfer", stage, waxed),
 		tiles = {tex("chiseled", stage)},
 		is_ground_content = false,
 		groups = {cracky = 2},
-		sounds = kupferwerk.metal,
+		sounds = steampunk_addon_ta.metal,
 	})
 end)
 link("grate")
@@ -57,7 +57,7 @@ local function bulb_set(pos, on)
 	local new = on and (base .. "_on") or base
 	if new ~= node.name and minetest.registered_nodes[new] then
 		minetest.swap_node(pos, {name = new})
-		minetest.sound_play("kupferwerk_click", {pos = pos, gain = 0.5}, true)
+		minetest.sound_play("steampunk_addon_ta_click", {pos = pos, gain = 0.5}, true)
 	end
 end
 
@@ -71,7 +71,7 @@ end
 
 local bulbs = {}
 each(function(stage, waxed)
-	local off = "kupferwerk:bulb" .. S(stage, waxed)
+	local off = "steampunk_addon_ta:bulb" .. S(stage, waxed)
 	for _, on in ipairs({false, true}) do
 		local name = on and (off .. "_on") or off
 		bulbs[#bulbs + 1] = name
@@ -83,11 +83,11 @@ each(function(stage, waxed)
 			is_ground_content = false,
 			groups = {cracky = 2, not_in_creative_inventory = on and 1 or 0},
 			drop = off,
-			sounds = kupferwerk.metal,
+			sounds = steampunk_addon_ta.metal,
 			after_place_node = function(pos, placer)
-				kupferwerk.add_number(pos, placer, "Kupferlampe")
+				steampunk_addon_ta.add_number(pos, placer, "Kupferlampe")
 			end,
-			after_dig_node = kupferwerk.remove_number,
+			after_dig_node = steampunk_addon_ta.remove_number,
 			on_rightclick = function(pos, node, clicker)
 				local pname = clicker and clicker:get_player_name() or ""
 				if not minetest.is_protected(pos, pname) then
@@ -95,18 +95,18 @@ each(function(stage, waxed)
 				end
 			end,
 			-- Wie in Minecraft: jeder neue Impuls schaltet um
-			mesecons = kupferwerk.mesecon_effector(bulb_toggle),
+			mesecons = steampunk_addon_ta.mesecon_effector(bulb_toggle),
 		})
 	end
 end)
 link("bulb")
 link("bulb", "_on")
-kupferwerk.register_switchable(bulbs, bulb_set, bulb_is_on)
+steampunk_addon_ta.register_switchable(bulbs, bulb_set, bulb_is_on)
 
 ---------------- Kette, Stangen, Laterne, Blitzableiter -------------
 each(function(stage, waxed)
 	local chain = tex("chain", stage)
-	minetest.register_node("kupferwerk:chain" .. S(stage, waxed), {
+	minetest.register_node("steampunk_addon_ta:chain" .. S(stage, waxed), {
 		description = D("Kupferkette", stage, waxed),
 		drawtype = "nodebox",
 		node_box = {type = "fixed", fixed = {
@@ -125,11 +125,11 @@ each(function(stage, waxed)
 		on_place = minetest.rotate_node,
 		is_ground_content = false,
 		groups = {cracky = 2},
-		sounds = kupferwerk.metal,
+		sounds = steampunk_addon_ta.metal,
 	})
 
 	local bars = tex("bars", stage)
-	minetest.register_node("kupferwerk:bars" .. S(stage, waxed), {
+	minetest.register_node("steampunk_addon_ta:bars" .. S(stage, waxed), {
 		description = D("Kupferstangen", stage, waxed),
 		drawtype = "nodebox",
 		node_box = {
@@ -140,7 +140,7 @@ each(function(stage, waxed)
 			connect_left = {-0.5, -0.5, -1/16, -1/16, 0.5, 1/16},
 			connect_right = {1/16, -0.5, -1/16, 0.5, 0.5, 1/16},
 		},
-		connects_to = {"group:kupferwerk_bars", "group:stone", "group:cracky"},
+		connects_to = {"group:steampunk_addon_ta_bars", "group:stone", "group:cracky"},
 		tiles = {bars},
 		inventory_image = bars,
 		wield_image = bars,
@@ -148,11 +148,11 @@ each(function(stage, waxed)
 		paramtype = "light",
 		sunlight_propagates = true,
 		is_ground_content = false,
-		groups = {cracky = 2, kupferwerk_bars = 1},
-		sounds = kupferwerk.metal,
+		groups = {cracky = 2, steampunk_addon_ta_bars = 1},
+		sounds = steampunk_addon_ta.metal,
 	})
 
-	local standing = "kupferwerk:lantern" .. S(stage, waxed)
+	local standing = "steampunk_addon_ta:lantern" .. S(stage, waxed)
 	local side, top = tex("lantern", stage), tex("lantern_top", stage)
 	local body = {
 		{-3/16, -8/16, -3/16, 3/16, -1/16, 3/16},
@@ -176,7 +176,7 @@ each(function(stage, waxed)
 			drop = standing,
 			inventory_image = tex("lantern_item", stage),
 			wield_image = tex("lantern_item", stage),
-			sounds = kupferwerk.metal,
+			sounds = steampunk_addon_ta.metal,
 			-- An die Decke gesetzt -> hängende Variante
 			on_place = (not hang) and function(itemstack, placer, pointed)
 				if pointed.type == "node" and pointed.above.y < pointed.under.y then
@@ -194,7 +194,7 @@ each(function(stage, waxed)
 	end
 
 	local rod = tex("rod", stage)
-	minetest.register_node("kupferwerk:rod" .. S(stage, waxed), {
+	minetest.register_node("steampunk_addon_ta:rod" .. S(stage, waxed), {
 		description = D("Kupfer-Blitzableiter", stage, waxed),
 		drawtype = "nodebox",
 		node_box = {type = "fixed", fixed = {
@@ -210,7 +210,7 @@ each(function(stage, waxed)
 		on_place = minetest.rotate_node,
 		is_ground_content = false,
 		groups = {cracky = 2},
-		sounds = kupferwerk.metal,
+		sounds = steampunk_addon_ta.metal,
 	})
 end)
 link("chain")

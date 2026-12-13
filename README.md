@@ -1,9 +1,9 @@
-# Kupferwerk
+# Steampunk Addon for Techage
 
 Steampunk-Kupfer für Minetest Game (Luanti). Braucht `default` und `doors`,
 optional `techage` und `mesecons`.
 
-Installation: Ordner `kupferwerk` nach `mods/` kopieren und in der Welt aktivieren.
+Installation: Ordner `steampunk_addon_ta` nach `mods/` kopieren und in der Welt aktivieren.
 
 ## Kupferteile (4 Oxidationsstufen, alle auch gewachst)
 Gitter, gemeißeltes Kupfer, Lampe, Tür, Falltür, Kette, Stangen, Laterne,

@@ -25,7 +25,7 @@ local function target(pointed)
 		pos = {x = pos.x, y = pos.y - 1, z = pos.z}
 		node = minetest.get_node(pos)
 	end
-	local v = kupferwerk.variants[node.name]
+	local v = steampunk_addon_ta.variants[node.name]
 	if v then return pos, node, v end
 end
 
@@ -38,15 +38,15 @@ local function allowed(pos, user)
 	return true
 end
 
-minetest.register_craftitem("kupferwerk:wax", {
+minetest.register_craftitem("steampunk_addon_ta:wax", {
 	description = "Maschinenwachs\nRechtsklick: Kupfer versiegeln",
-	inventory_image = "kupferwerk_wax.png",
+	inventory_image = "steampunk_addon_ta_wax.png",
 	on_place = function(itemstack, user, pointed)
 		local pos, node, v = target(pointed)
 		if pos and v.waxed then
 			if allowed(pos, user) then
 				swap(pos, node, v.waxed)
-				sparkle(pos, "kupferwerk_spark_wax.png")
+				sparkle(pos, "steampunk_addon_ta_spark_wax.png")
 				if not minetest.is_creative_enabled(user:get_player_name()) then
 					itemstack:take_item()
 				end
@@ -69,7 +69,7 @@ minetest.register_on_mods_loaded(function()
 					if pos and new and user and user:is_player() then
 						if allowed(pos, user) then
 							swap(pos, node, new)
-							sparkle(pos, "kupferwerk_spark_scrape.png")
+							sparkle(pos, "steampunk_addon_ta_spark_scrape.png")
 							if not minetest.is_creative_enabled(user:get_player_name()) then
 								itemstack:add_wear(65535 / 200)
 							end
@@ -97,7 +97,7 @@ minetest.register_on_mods_loaded(function()
 							and not user:get_player_control().sneak then
 						if v.older and allowed(pos, user) then
 							swap(pos, node, v.older)
-							sparkle(pos, "kupferwerk_spark_scrape.png")
+							sparkle(pos, "steampunk_addon_ta_spark_scrape.png")
 							minetest.sound_play("default_water_footstep",
 								{pos = pos, gain = 0.6}, true)
 						end
