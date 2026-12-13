@@ -1,5 +1,0 @@
-# Lässt Kupferteile langsam oxidieren.
-kupferwerk_oxidation (Oxidation aktiv) bool true
-
-# Je höher der Wert, desto langsamer (1 zu X Chance pro Minute und Stufe).
-kupferwerk_oxidation_chance (Oxidations-Chance) int 50 1 100000
