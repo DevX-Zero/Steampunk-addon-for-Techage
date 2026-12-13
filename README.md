@@ -9,8 +9,8 @@ Installation: Ordner `kupferwerk` nach `mods/` kopieren und in der Welt aktivier
 Gitter, gemeißeltes Kupfer, Lampe, Tür, Falltür, Kette, Stangen, Laterne,
 Blitzableiter (nur Deko).
 
-- **Oxidation:** passiert langsam von selbst (in den Einstellungen abschaltbar oder
-  schneller stellbar: `kupferwerk_oxidation_chance`, kleiner = schneller).
+- **Oxidation:** nur per Rechtsklick mit dem Wassereimer, je Klick eine Stufe. Der Eimer
+  bleibt voll. Mit Schleichtaste gießt du wie gewohnt Wasser aus.
 - **Wachsen:** Rechtsklick mit Maschinenwachs (oder in der Werkbank kombinieren).
 - **Abschaben:** Rechtsklick mit einer Axt: erst Wachs, dann je eine Stufe.
 - **Lampe:** Rechtsklick schaltet; oxidiert leuchtet sie schwächer.

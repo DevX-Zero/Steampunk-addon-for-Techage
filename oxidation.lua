@@ -16,24 +16,6 @@ local function sparkle(pos, texture)
 	})
 end
 
-if minetest.settings:get_bool("kupferwerk_oxidation", true) then
-	local names = {}
-	for name, v in pairs(kupferwerk.variants) do
-		if v.older then names[#names + 1] = name end
-	end
-	minetest.register_abm({
-		label = "Kupferwerk Oxidation",
-		nodenames = names,
-		interval = 60,
-		chance = tonumber(minetest.settings:get("kupferwerk_oxidation_chance")) or 50,
-		catch_up = true,
-		action = function(pos, node)
-			local v = kupferwerk.variants[node.name]
-			if v and v.older then swap(pos, node, v.older) end
-		end,
-	})
-end
-
 -- Liefert Position, Node und Variante; bei Türen zählt auch die obere Hälfte
 local function target(pointed)
 	if not pointed or pointed.type ~= "node" then return end
@@ -91,6 +73,33 @@ minetest.register_on_mods_loaded(function()
 							if not minetest.is_creative_enabled(user:get_player_name()) then
 								itemstack:add_wear(65535 / 200)
 							end
+						end
+						return itemstack
+					end
+					return old_on_place(itemstack, user, pointed)
+				end,
+			})
+		end
+	end
+end)
+
+-- Oxidation nur per Rechtsklick mit dem Wassereimer (der Eimer bleibt voll).
+-- Mit Schleichtaste wird wie gewohnt Wasser ausgegossen.
+minetest.register_on_mods_loaded(function()
+	for _, name in ipairs({"bucket:bucket_water", "bucket:bucket_river_water"}) do
+		local def = minetest.registered_items[name]
+		if def then
+			local old_on_place = def.on_place or minetest.item_place
+			minetest.override_item(name, {
+				on_place = function(itemstack, user, pointed)
+					local pos, node, v = target(pointed)
+					if pos and user and user:is_player()
+							and not user:get_player_control().sneak then
+						if v.older and allowed(pos, user) then
+							swap(pos, node, v.older)
+							sparkle(pos, "kupferwerk_spark_scrape.png")
+							minetest.sound_play("default_water_footstep",
+								{pos = pos, gain = 0.6}, true)
 						end
 						return itemstack
 					end
